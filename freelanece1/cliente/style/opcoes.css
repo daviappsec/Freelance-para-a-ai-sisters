@@ -7,7 +7,9 @@
 
 }
 
-
+main {
+    padding: 10px;
+}
 .descricaoDoProdutoEscolhido {
 
     display: flex;
@@ -68,7 +70,7 @@
     font-weight: bolder;
     display: block;
     text-align: center;
-    border:  3px solid black;
+    border: 3px solid black;
     width: 50%;
     padding: 5px;
     border-radius: 10px;
@@ -111,6 +113,106 @@ h2 {
     padding: 6px;
 }
 
+
+/* CARD DO COMPLEMENTO */
+
+.adicional {
+    width: 100%;
+    min-height: 110px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 12px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E8E1EB;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(67, 0, 82, 0.08);
+
+    margin-bottom: 15px;
+}
+
+/* IMAGEM DO COMPLEMENTO */
+
+.imagemAdicional {
+    width: 85px;
+    height: 85px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+}
+
+.imagemAdicional img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+/* INFORMAÇÕES */
+
+.informacoesAdicional {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nomeAdicional {
+    color: #430052;
+    font-size: 1.4rem;
+}
+
+.precoAdicional {
+    color: #77717C;
+    font-size: 1.3rem;
+}
+
+/* CONTROLE DE QUANTIDADE */
+
+.quantidadeAdicional {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantidadeAdicional button {
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #72008A;
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.quantidadeAdicional button:hover {
+    background: #430052;
+}
+
+.quantidade {
+    min-width: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+
 .quantidadeAdicional:hover {
 
     transform: translateY(-4px);
@@ -122,10 +224,16 @@ h2 {
 
 .quantidadeAdicional button {
     padding: 4px;
-    background-color: rgba(255, 255, 255, 0);
+    background-color: rgb(255, 255, 255);
+    color: black;
     border: none;
     font-size: 2rem;
 }
+
+.quantidadeAdicional button:hover {
+    background-color: white;
+}
+
 
 .quantidadeAdicional span {
     font-size: 1.7rem;
@@ -153,16 +261,16 @@ h2 {
 }
 
 .butãoAvancarOrPedido {
-  
+
     margin: 40px 0px;
-   text-align: center;
+    text-align: center;
 }
 
 .butãoAvancarOrPedido button {
     padding: 6px;
     width: 50%;
     background-color: var(--roxo-principal);
-    color: white;
+    color: rgb(255, 255, 255);
     font-family: var(--fonte-principal);
     font-weight: bolder;
     font-size: 1.2rem;
@@ -170,7 +278,7 @@ h2 {
 }
 
 .butãoAvancarOrPedido button:hover {
-    transform:  translateY(-4px);
+    transform: translateY(-4px);
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.242);
     transition: 0.6s;
 }
