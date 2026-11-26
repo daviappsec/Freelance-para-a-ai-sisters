@@ -229,14 +229,15 @@ header {
 }
 
 footer {
-    background-color: var(--roxo-escuro);
-    color: var(--texto-claro);
+    background-color: var(--fundo-card);
+    color: var(--texto-principal);
     text-align: center;
     padding: 4px;
+    font-weight: normal;
 }
 
 footer a {
-    color: var(--texto-claro);
+    color: var(--texto-principal);
     text-decoration: none;
 }
 

@@ -66,6 +66,7 @@
     margin: 15px auto 25px;
 }
 
+
 /* INTRODUÇÃO */
 
 .introducaoInformacoes {
@@ -176,6 +177,15 @@
     margin-bottom: 0;
 }
 
+.cartaoInformacao a {
+    text-decoration: none;
+}
+
+.cartaoInformacao a:hover {
+    text-decoration: underline;
+    pointer-events: painted;
+}
+
 /* BOTÃO DO CARDÁPIO */
 
 .botaoCardapio {
@@ -210,3 +220,4 @@ footer a {
     text-decoration: none;
     font-weight: bold;
 }
+
