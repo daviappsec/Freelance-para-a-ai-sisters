@@ -7,6 +7,8 @@
     <title>Açaí Sisters | Peça online</title>
     <link rel="shortcut icon" href="../assets/imagens/favicon-32x32.png" type="image/x-icon">
     <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="./style/responsividade.css">
+
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -22,8 +24,7 @@
         <img src="../assets/imagens/header1.png" alt="logo Açai sisters" class="imagemAcai">
 
         <div class="status">
-            <!--mostrar se esta aberto ou não-->
-            <span>fechado</span>
+            <span id="statusLoja">fechado</span>
         </div>
     </header>
 
@@ -83,12 +84,13 @@
 
         <span>criado por <a href="https://daviappsec.github.io/Meu-Site/">Davi Moreno</a></span>
     </footer>
-<script>
-    lucide.createIcons()
-</script>
+    <script>
+        lucide.createIcons()
+    </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../assets/js/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase.js"></script>
+    <script src="script/index.js"></script>
 </body>
 
 </html>

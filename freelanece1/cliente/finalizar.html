@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -5,9 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Açaí Sisters | Peça online</title>
+
     <link rel="shortcut icon" href="../assets/imagens/favicon-32x32.png" type="image/x-icon">
     <link rel="stylesheet" href="style/style.css">
     <link rel="stylesheet" href="style/finalisar.css">
+    <link rel="stylesheet" href="./style/responsividade.css">
+
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
@@ -16,119 +20,188 @@
     <header>
         <h1>FINALIZAR PEDIDO</h1>
     </header>
+
     <main>
- 
+
+        <!-- RESUMO DO PRODUTO -->
         <section class="resumoDoPedido" id="resumoDoPedido">
 
             <div>
-
-                <img src="../assets/imagens/tigela.png" alt="Imagem Exemplo">
-
+                <img
+                    id="imagemDoAcaiEscolhido"
+                    src="../assets/imagens/tigela.png"
+                    alt="Imagem do açaí escolhido"
+                >
             </div>
 
             <div class="ultimaDescricaoDoPedido">
 
-                <h2 id="nomeDoAcaiEscolhido">nome do acai</h2>
-                <hr>
-                <span id="quantidadeDoAcaiEscolhido">quantidade: 2</span>
+                <h2 id="nomeDoAcaiEscolhido">Nome do açaí</h2>
 
                 <hr>
-                <span id="valorDoAcaiEscolhido">Valor: R$ 23.44</span>
+
+                <span id="quantidadeDoAcaiEscolhido">
+                    Quantidade: 1
+                </span>
+
+                <hr>
+
+                <span id="valorDoAcaiEscolhido">
+                    Valor: R$ 0,00
+                </span>
+
             </div>
 
         </section>
 
+
+        <!-- RESUMO DOS ADICIONAIS -->
         <section class="resumoAdicionais" id="resumoAdicionais">
 
             <div>
                 <h3>Adicionais selecionados</h3>
-               
             </div>
 
-            <div class="ultimaDescricaoDosAdicionais">
-                <div class="organizacao">
+            <div class="ultimaDescricaoDosAdicionais" id="listaAdicionais">
 
-                    <div class="alinhamento">
+                <!-- Os adicionais serão inseridos pelo JavaScript -->
 
-                        <p id="nomeDoAdicional">Calda de chocolate - <span id="valorDoAdicional">R$ 14.32</span></p>
-                    </div>
-
-                </div>
+                <p id="semAdicionais">
+                    Nenhum adicional selecionado.
+                </p>
 
             </div>
+
         </section>
 
+
+        <!-- INFORMAÇÕES DE VALORES E PAGAMENTO -->
         <section class="informacoesDeValoresDoProduto" id="informacoesDeValoresDoProduto">
 
             <div class="tituloDoTotal">
-
-                <h3>valor do pedido</h3>
-
+                <h3>Valor do pedido</h3>
             </div>
 
+
+            <!-- VALORES -->
             <div class="total" id="total">
 
-                <p>Subtotal - <span id="subtotal">
-                        <!--onde vai aparecer o total-->
-                        R$ 22.45
-                    </span></p>
+                <p>
+                    Subtotal:
+                    <span id="subtotal">R$ 0,00</span>
+                </p>
+
+                <p>
+                    Total:
+                    <strong id="valorTotal">R$ 0,00</strong>
+                </p>
+
             </div>
 
+
+            <!-- FORMA DE PAGAMENTO -->
             <div class="dropdown">
-                <div class="dropdown-btn" id="dropdownBtn">
-                    Escolha uma opção
+
+                <div
+                    class="dropdown-btn"
+                    id="dropdownBtn"
+                    role="button"
+                    tabindex="0"
+                >
+                    Escolha uma forma de pagamento
                     <span>⌄</span>
                 </div>
 
                 <div class="dropdown-options" id="dropdownOptions">
+
                     <div class="option">CARTÃO DE CRÉDITO</div>
                     <hr>
+
                     <div class="option">CARTÃO DE DÉBITO</div>
                     <hr>
+
                     <div class="option">DINHEIRO</div>
                     <hr>
+
                     <div class="option">PIX</div>
 
                 </div>
+
             </div>
 
-            <div class="dropdown-entrega">
-                <div class="dropdown-btn-entrega" id="entregaBtn">
+
+            <!-- MODALIDADE DE ENTREGA -->
+            <div class="dropdown-entrega" id="dropdown-entrega">
+
+                <div
+                    class="dropdown-btn-entrega"
+                    id="entregaBtn"
+                    role="button"
+                    tabindex="0"
+                >
                     Modalidade de entrega
                     <span>⌄</span>
                 </div>
 
                 <div class="dropdown-options-entrega" id="entregaOptions">
-                    <div class="option-entrega">Retirada no local</div>
-                    <div class="option-entrega">Entrega em domicílio</div>
+
+                    <div class="option-entrega">
+                        Retirada no local
+                    </div>
+
+                    <div class="option-entrega">
+                        Entrega em domicílio
+                    </div>
+
                 </div>
+
             </div>
 
-            <!--So aparece se for entrega-->
-            <input type="text" placeholder="Digite seu endereço e/ou alguma observação">
 
+            <!-- ENDEREÇO E OBSERVAÇÕES -->
+            <div id="informacoesEntrega" hidden>
+
+                <textarea
+                    id="enderecoObservacoes"
+                    placeholder="Digite seu endereço, complemento e/ou alguma observação"
+                    rows="4"
+                ></textarea>
+
+            </div>
 
         </section>
 
+
+        <!-- BOTÕES -->
         <section class="finalisarEEntregarPedido">
 
-            <button type="button" class="button" id="button">ENVIAR PEDIDO</button>
-            <a href="./produtos.html" class="button" id="aButon">RETORNAR</a>
+            <button type="button" class="button" id="button">
+                ENVIAR PEDIDO
+            </button>
+
+            <a href="./produtos.html" class="button" id="aButon">
+                RETORNAR
+            </a>
+
         </section>
 
     </main>
-    <footer>
 
-        <span>criado por <a href="https://daviappsec.github.io/Meu-Site/">Davi Moreno</a></span>
+
+    <footer>
+        <span>
+            criado por
+            <a href="https://daviappsec.github.io/Meu-Site/">Davi Moreno</a>
+        </span>
     </footer>
 
+
     <script>
-        lucide.createIcons()
+        lucide.createIcons();
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../assets/js/supabase.js"></script>
-
     <script src="./script/finalizar.js"></script>
 
 </body>

@@ -1,29 +1,25 @@
 
-/* =========================================
-   1. CONFIGURAÇÕES GERAIS
-========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --roxo: #72008A;
+    --roxo-principal: #72008A;
     --roxo-escuro: #430052;
-    --roxo-claro: #F1E4F5;
+    --roxo-claro: #E9D5F2;
     --dourado: #FFB800;
 
-    --fundo: #F8F6FA;
-    --branco: #FFFFFF;
+    --fundo-principal: #F8F6FA;
+    --fundo-card: #FFFFFF;
 
-    --texto: #211827;
+    --texto-principal: #211827;
     --texto-secundario: #77717C;
 
     --borda: #E8E1EB;
-    --vermelho: #D93636;
 
-    --sombra: 0 3px 12px rgba(67, 0, 82, 0.08);
+    --sucesso: #198754;
+    --erro: #DC3545;
+
+    --sombra: 0 4px 15px rgba(67, 0, 82, 0.07);
 }
-
-/* =========================================
-   2. RESET
-========================================= */
 
 * {
     margin: 0;
@@ -32,139 +28,170 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--fundo);
-    color: var(--texto);
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background: var(--fundo-principal);
+    color: var(--texto-principal);
 }
 
-/* =========================================
-   3. CABEÇALHO
-========================================= */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =====================================
+   CABEÇALHO
+===================================== */
 
 .cabecalho {
     width: 100%;
-    padding: 20px 16px;
+    padding: 22px 5%;
+    background: var(--roxo-escuro);
+    color: white;
 
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 16px;
-
-    background-color: var(--roxo-escuro);
-    color: var(--branco);
-    text-align: center;
+    align-items: flex-start;
+    gap: 18px;
 }
 
 .cabecalho h1 {
-    font-size: 1.6rem;
-    margin-bottom: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
 }
 
 .cabecalho p {
-    font-size: 0.85rem;
     color: var(--roxo-claro);
+    font-size: 0.95rem;
 }
 
-.cabecalho a {
-    display: inline-block;
-    padding: 10px 14px;
-
+.cabecalho > a {
+    padding: 10px 16px;
+    background: var(--dourado);
     color: var(--roxo-escuro);
-    background-color: var(--dourado);
-
-    font-size: 0.85rem;
-    font-weight: bold;
-    text-decoration: none;
-
     border-radius: 8px;
+    font-weight: 800;
+    transition: 0.2s;
 }
 
-/* =========================================
-   4. CONTEÚDO PRINCIPAL
-========================================= */
+.cabecalho > a:hover {
+    background: #ffd04d;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   CONTEÚDO PRINCIPAL
+===================================== */
 
 main {
-    width: 100%;
-    padding: 22px 15px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
 }
 
-/* =========================================
-   5. TÍTULO DA PÁGINA
-========================================= */
-
 .tituloPagina {
-    margin-bottom: 22px;
+    margin-bottom: 25px;
 }
 
 .tituloPagina h2 {
-    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
     color: var(--roxo-escuro);
-    font-size: 1.4rem;
+    margin-bottom: 5px;
 }
 
 .tituloPagina p {
     color: var(--texto-secundario);
-    font-size: 0.9rem;
-    line-height: 1.5;
 }
 
-/* =========================================
-   6. CADASTRO DO PRODUTO
-========================================= */
+/* =====================================
+   CARDS E SEÇÕES
+===================================== */
 
-.cadastroProduto {
-    width: 100%;
-    padding: 18px 15px;
-
-    background-color: var(--branco);
+.cadastroProduto,
+.produtosCadastrados,
+.configuracaoEntrega,
+.configuracaoFuncionamento {
+    background: var(--fundo-card);
+    padding: 25px;
+    margin-bottom: 25px;
     border: 1px solid var(--borda);
-    border-radius: 12px;
-
+    border-radius: 14px;
     box-shadow: var(--sombra);
 }
 
-.cadastroProduto > h2 {
-    margin-bottom: 22px;
+.cadastroProduto > h2,
+.produtosCadastrados > h2,
+.configuracaoEntrega h2,
+.configuracaoFuncionamento > h2 {
+    font-family: 'Poppins', sans-serif;
     color: var(--roxo-escuro);
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
 }
 
-/* =========================================
-   7. CAMPOS DO FORMULÁRIO
-========================================= */
+.configuracaoFuncionamento > p,
+.configuracaoEntrega p,
+.secaoComplementos > p {
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+/* =====================================
+   FORMULÁRIOS
+===================================== */
+
+#formProduto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
 
 .campo {
-    width: 100%;
-    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .campo label {
-    display: block;
-    margin-bottom: 8px;
-
-    font-size: 0.9rem;
-    font-weight: bold;
+    color: var(--texto-principal);
+    font-weight: 800;
+    font-size: 0.95rem;
 }
 
 .campo input,
-.campo textarea {
+.campo textarea,
+.campo select {
     width: 100%;
-    padding: 13px;
+    min-height: 45px;
+    padding: 11px 13px;
 
-    font-family: inherit;
-    font-size: 0.95rem;
-    color: var(--texto);
-
-    background-color: var(--branco);
     border: 1px solid var(--borda);
     border-radius: 8px;
 
-    outline: none;
-}
+    background: #fff;
+    color: var(--texto-principal);
 
-.campo input:focus,
-.campo textarea:focus {
-    border-color: var(--roxo);
+    outline: none;
+    transition: 0.2s;
 }
 
 .campo textarea {
@@ -172,129 +199,91 @@ main {
     resize: vertical;
 }
 
-.campo input[type="file"] {
-    padding: 10px;
-    font-size: 0.85rem;
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+    border-color: var(--roxo-principal);
+    box-shadow: 0 0 0 3px rgba(114, 0, 138, 0.10);
 }
 
-/* =========================================
-   8. PRÉ-VISUALIZAÇÃO DAS IMAGENS
-========================================= */
+.campo input:disabled,
+.campo select:disabled {
+    background: #F1EDF3;
+    cursor: not-allowed;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 8px 0;
+}
+
+/* =====================================
+   PRÉ-VISUALIZAÇÃO DE IMAGENS
+===================================== */
 
 .visualizacaoImagem {
     width: 100%;
-    height: 190px;
-    margin-top: 12px;
-    padding: 10px;
+    min-height: 180px;
+
+    border: 2px dashed var(--borda);
+    border-radius: 10px;
+
+    background: #FBF9FC;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     gap: 10px;
+    padding: 15px;
 
-    background-color: #FCFAFD;
-    border: 2px dashed var(--borda);
-    border-radius: 10px;
-}
-
-#previewProduto {
-    display: none;
-
-    width: 160px;
-    height: 150px;
-
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-#previewComplemento {
-    display: none;
-
-    width: 130px;
-    height: 110px;
-
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.visualizacaoImagem span {
     color: var(--texto-secundario);
-    font-size: 0.85rem;
+    text-align: center;
 }
 
-/* =========================================
-   9. SEPARADOR
-========================================= */
-
-hr {
-    margin: 24px 0;
-    border: none;
-    border-top: 1px solid var(--borda);
+.visualizacaoImagem img {
+    display: none;
+    width: 100%;
+    max-width: 200px;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 8px;
 }
 
-/* =========================================
-   10. SEÇÃO DE COMPLEMENTOS
-========================================= */
+.visualizacaoComplemento {
+    min-height: 130px;
+}
+
+.visualizacaoComplemento img {
+    max-width: 140px;
+    max-height: 120px;
+}
+
+/* =====================================
+   COMPLEMENTOS
+===================================== */
 
 .secaoComplementos {
-    width: 100%;
-    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .secaoComplementos h3 {
-    margin-bottom: 8px;
     color: var(--roxo-escuro);
-    font-size: 1.05rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
 }
-
-.secaoComplementos > p {
-    margin-bottom: 18px;
-
-    color: var(--texto-secundario);
-    font-size: 0.85rem;
-    line-height: 1.5;
-}
-
-/* =========================================
-   11. BOTÕES
-========================================= */
-
-.botaoPrincipal,
-.botaoSecundario {
-    width: 100%;
-    padding: 14px;
-
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: bold;
-
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.botaoPrincipal {
-    color: var(--branco);
-    background-color: var(--roxo);
-}
-
-.botaoSecundario {
-    color: var(--roxo);
-    background-color: var(--roxo-claro);
-}
-
-/* =========================================
-   12. LISTA DE COMPLEMENTOS
-========================================= */
 
 .listaComplementos {
-    margin-top: 24px;
+    margin-top: 10px;
 }
 
 .listaComplementos h4 {
-    margin-bottom: 13px;
-    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: var(--texto-principal);
 }
 
 #complementosAdicionados {
@@ -303,174 +292,341 @@ hr {
     gap: 12px;
 }
 
-.mensagemVazia {
-    padding: 16px;
+.itemComplemento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-    color: var(--texto-secundario);
-    background-color: #FCFAFD;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #FBF9FC;
+}
 
-    font-size: 0.85rem;
-    text-align: center;
-
-    border: 1px dashed var(--borda);
+.itemComplemento img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
     border-radius: 8px;
 }
 
-/* =========================================
-   13. PRODUTOS CADASTRADOS
-========================================= */
+.infoComplemento {
+    flex: 1;
+    min-width: 0;
 
-.produtosCadastrados {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.infoComplemento h5 {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.infoComplemento span {
+    color: var(--roxo-principal);
+    font-weight: 800;
+}
+
+.removerComplemento {
+    border: none;
+    background: #FCE8EA;
+    color: var(--erro);
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-weight: 800;
+}
+
+.removerComplemento:hover {
+    background: #F8D4D9;
+}
+
+/* =====================================
+   BOTÕES
+===================================== */
+
+.botaoPrincipal,
+.botaoSecundario {
+    min-height: 45px;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: 900;
+    transition: 0.2s;
+}
+
+.botaoPrincipal {
     width: 100%;
-    margin-top: 30px;
+    background: var(--roxo-principal);
+    color: white;
 }
 
-.produtosCadastrados > h2 {
-    margin-bottom: 16px;
-    color: var(--roxo-escuro);
-    font-size: 1.2rem;
+.botaoPrincipal:hover {
+    background: var(--roxo-escuro);
+    transform: translateY(-1px);
 }
+
+.botaoSecundario {
+    background: var(--dourado);
+    color: var(--roxo-escuro);
+}
+
+.botaoSecundario:hover {
+    background: #ffd04d;
+}
+
+.mensagemFormulario {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.mensagemVazia {
+    color: var(--texto-secundario);
+    padding: 15px 0;
+    text-align: center;
+}
+
+/* =====================================
+   PRODUTOS CADASTRADOS
+===================================== */
 
 #listaProdutos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.cardProduto {
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    background: white;
+    box-shadow: var(--sombra);
+}
+
+.cardProduto > img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.infoProduto {
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.infoProduto h3 {
+    color: var(--roxo-escuro);
+    font-family: 'Poppins', sans-serif;
+}
+
+.infoProduto p {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.infoProduto strong {
+    color: var(--roxo-principal);
+    font-size: 1.1rem;
+}
+
+.acoesProduto {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 0 15px 15px;
+}
+
+.linkProduto,
+.botaoExcluirProduto {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px;
+    border-radius: 7px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.linkProduto {
+    background: var(--roxo-claro);
+    color: var(--roxo-escuro);
+}
+
+.linkProduto:hover {
+    background: #DCC0E9;
+}
+
+.botaoExcluirProduto {
+    border: none;
+    background: #FCE8EA;
+    color: var(--erro);
+}
+
+.botaoExcluirProduto:hover {
+    background: #F8D4D9;
+}
+
+/* =====================================
+   FUNCIONAMENTO DA LOJA
+===================================== */
+
+.configuracaoFuncionamento {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-/* Cartão de cada produto */
+.configuracaoFuncionamento > h2 {
+    margin-bottom: 0;
+}
 
-#listaProdutos > * {
+.configuracaoFuncionamento > p {
+    margin-bottom: 0;
+}
+
+.configuracaoFuncionamento .campo {
+    max-width: 500px;
+}
+
+.configuracaoFuncionamento select {
     width: 100%;
-    padding: 14px;
+    min-height: 48px;
+    padding: 10px 13px;
 
-    background-color: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: 12px;
+    border-radius: 8px;
 
-    box-shadow: var(--sombra);
+    background: white;
+    color: var(--texto-principal);
+
+    outline: none;
 }
 
-/* Imagem do produto */
-
-#listaProdutos img {
-    display: block;
-
-    width: 100%;
-    height: 180px;
-
-    margin-bottom: 13px;
-
-    object-fit: cover;
-    object-position: center;
-
-    border-radius: 9px;
+.configuracaoFuncionamento select:focus {
+    border-color: var(--roxo-principal);
+    box-shadow: 0 0 0 3px rgba(114, 0, 138, 0.10);
 }
 
-/* Nome do produto */
+#configuracaoHorarios {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
 
-#listaProdutos h3 {
-    margin-bottom: 8px;
-
+#configuracaoHorarios h3 {
     color: var(--roxo-escuro);
+    font-family: 'Poppins', sans-serif;
     font-size: 1.1rem;
 }
 
-/* Descrição */
-
-#listaProdutos p {
-    margin-bottom: 9px;
-
+#configuracaoHorarios > p {
     color: var(--texto-secundario);
     font-size: 0.9rem;
-    line-height: 1.5;
 }
 
-/* Preço */
-
-#listaProdutos .preco {
-    color: var(--roxo);
-    font-size: 1rem;
-    font-weight: bold;
+#listaHorarios {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-/* Links e botões dos produtos */
+.linhaHorario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
 
-#listaProdutos a,
-#listaProdutos button {
-    display: block;
-    width: 100%;
-    padding: 12px;
+    padding: 13px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
 
-    margin-top: 10px;
-
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: bold;
-
-    text-align: center;
-    text-decoration: none;
-
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
+    background: #FBF9FC;
 }
 
-/* Visualizar produto */
-
-#listaProdutos a {
-    color: var(--branco);
-    background-color: var(--roxo);
-}
-
-/* Apagar produto */
-
-#listaProdutos button {
-    color: var(--branco);
-    background-color: var(--vermelho);
-}
-
-/* =========================================
-   14. DISPONIBILIDADE DE DELIVERY
-========================================= */
-
-.configuracaoEntrega {
-    width: 100%;
-    margin-top: 25px;
-    padding: 17px;
+.linhaHorario label {
+    grid-column: 1 / -1;
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 9px;
 
-    background-color: var(--branco);
-    border: 1px solid var(--borda);
-    border-radius: 12px;
-
-    box-shadow: var(--sombra);
+    font-weight: 800;
+    color: var(--texto-principal);
 }
 
-.configuracaoEntrega h2 {
-    margin-bottom: 7px;
-    color: var(--roxo-escuro);
-    font-size: 1rem;
+.linhaHorario label input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--roxo-principal);
+    cursor: pointer;
+}
+
+.linhaHorario > input[type="time"] {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px;
+
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+
+    background: white;
+    color: var(--texto-principal);
+}
+
+.linhaHorario > input[type="time"]:focus {
+    outline: 2px solid rgba(114, 0, 138, 0.18);
+    border-color: var(--roxo-principal);
+}
+
+.linhaHorario > input[type="time"]:disabled {
+    background: #EEEAF0;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.linhaHorario > span {
+    display: none;
+}
+
+#mensagemFuncionamento {
+    font-weight: 800;
+    font-size: 0.9rem;
+    min-height: 20px;
+}
+
+/* =====================================
+   CONFIGURAÇÃO DE DELIVERY
+===================================== */
+
+.configuracaoEntrega {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
 }
 
 .configuracaoEntrega p {
-    color: var(--texto-secundario);
-    font-size: 0.85rem;
+    margin: 0;
 }
 
-/* Interruptor */
+/* INTERRUPTOR */
 
 .interruptor {
     position: relative;
     display: inline-block;
 
-    width: 48px;
-    height: 26px;
-
-    flex-shrink: 0;
+    width: 58px;
+    height: 31px;
 }
 
 .interruptor input {
@@ -483,79 +639,60 @@ hr {
     position: absolute;
     inset: 0;
 
-    background-color: #CCCCCC;
+    background: #C9C3CE;
     border-radius: 30px;
 
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.25s;
 }
 
 .deslizante::before {
     content: "";
 
     position: absolute;
-    width: 20px;
-    height: 20px;
+    width: 23px;
+    height: 23px;
 
-    left: 3px;
-    bottom: 3px;
+    left: 4px;
+    bottom: 4px;
 
-    background-color: var(--branco);
+    background: white;
     border-radius: 50%;
 
-    transition: 0.3s;
+    transition: 0.25s;
 }
 
 .interruptor input:checked + .deslizante {
-    background-color: var(--roxo);
+    background: var(--roxo-principal);
 }
 
 .interruptor input:checked + .deslizante::before {
-    transform: translateX(22px);
+    transform: translateX(27px);
 }
 
-/* =========================================
-   15. RODAPÉ
-========================================= */
+.interruptor input:focus-visible + .deslizante {
+    outline: 3px solid rgba(114, 0, 138, 0.25);
+    outline-offset: 3px;
+}
+
+/* =====================================
+   RODAPÉ
+===================================== */
 
 footer {
-    width: 100%;
-    padding: 20px 15px;
-
-    background-color: var(--roxo-escuro);
-    color: var(--branco);
-
-    font-size: 0.85rem;
+    margin-top: 40px;
+    padding: 22px;
+    background: var(--roxo-escuro);
+    color: white;
     text-align: center;
+    font-size: 0.9rem;
 }
 
 footer a {
     color: var(--dourado);
-    font-weight: bold;
-    text-decoration: none;
+    font-weight: 900;
 }
 
-.visualizacaoImagem {
-    width: 100%;
-    max-width: 300px;
-    min-height: 180px;
-    border: 2px dashed #ccc;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    position: relative;
-}
-
-.visualizacaoImagem img {
-    display: none;
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-}
-
-.visualizacaoImagem span {
-    color: #777;
-    text-align: center;
+footer a:hover {
+    text-decoration: underline;
 }

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -8,6 +9,7 @@
     <title>Açaí Sisters | Gerenciar produtos</title>
 
     <link rel="stylesheet" href="style/cadastro.css">
+    <link rel="stylesheet" href="style/responsividade.css">
 </head>
 
 <body>
@@ -36,33 +38,27 @@
 
                 <div class="campo">
                     <label for="imagemProduto">Imagem do açaí</label>
-
                     <input type="file" id="imagemProduto" accept="image/*" required>
 
                     <div class="visualizacaoImagem">
                         <img src="" alt="Prévia da imagem do açaí" id="previewProduto">
-                        <span id="textoPreviewProduto">
-                            A imagem aparecerá aqui
-                        </span>
+                        <span id="textoPreviewProduto">A imagem aparecerá aqui</span>
                     </div>
                 </div>
 
                 <div class="campo">
                     <label for="tituloProduto">Nome do açaí</label>
-
                     <input type="text" id="tituloProduto" placeholder="Ex: Açaí tradicional 300ml" required>
                 </div>
 
                 <div class="campo">
                     <label for="descricaoProduto">Descrição</label>
-
-                    <textarea id="descricaoProduto" placeholder="Descreva os ingredientes e características do açaí"
-                        required></textarea>
+                    <textarea id="descricaoProduto"
+                        placeholder="Descreva os ingredientes e características do açaí" required></textarea>
                 </div>
 
                 <div class="campo">
                     <label for="precoProduto">Preço do açaí (R$)</label>
-
                     <input type="number" id="precoProduto" placeholder="Ex: 12.00" min="0.01" step="0.01" required>
                 </div>
 
@@ -71,35 +67,25 @@
                 <div class="secaoComplementos">
 
                     <h3>Complementos deste açaí</h3>
-
-                    <p>
-                        Cadastre os complementos que o cliente poderá escolher.
-                    </p>
+                    <p>Cadastre os complementos que o cliente poderá escolher.</p>
 
                     <div class="campo">
-                        <label for="imagemComplemento">
-                            Imagem do complemento
-                        </label>
-
+                        <label for="imagemComplemento">Imagem do complemento</label>
                         <input type="file" id="imagemComplemento" accept="image/*">
 
                         <div class="visualizacaoImagem visualizacaoComplemento">
                             <img src="" alt="Prévia da imagem do complemento" id="previewComplemento">
-                            <span id="textoPreviewComplemento">
-                                A imagem aparecerá aqui
-                            </span>
+                            <span id="textoPreviewComplemento">A imagem aparecerá aqui</span>
                         </div>
                     </div>
 
                     <div class="campo">
                         <label for="nomeComplemento">Nome do complemento</label>
-
                         <input type="text" id="nomeComplemento" placeholder="Ex: Leite em pó">
                     </div>
 
                     <div class="campo">
                         <label for="precoComplemento">Preço do complemento (R$)</label>
-
                         <input type="number" id="precoComplemento" placeholder="Ex: 2.00" min="0" step="0.01">
                     </div>
 
@@ -111,9 +97,7 @@
                         <h4>Complementos adicionados</h4>
 
                         <div id="complementosAdicionados">
-                            <p class="mensagemVazia">
-                                Nenhum complemento adicionado.
-                            </p>
+                            <p class="mensagemVazia">Nenhum complemento adicionado.</p>
                         </div>
                     </div>
 
@@ -134,49 +118,145 @@
             <h2>Açaís cadastrados</h2>
 
             <div id="listaProdutos">
-                <p class="mensagemVazia">
-                    Nenhum produto cadastrado.
-                </p>
+                <p class="mensagemVazia">Nenhum produto cadastrado.</p>
             </div>
 
         </section>
 
+        <!-- CONFIGURAÇÕES DE FUNCIONAMENTO -->
+        <section class="configuracaoFuncionamento">
 
+            <h2>Funcionamento da loja</h2>
+
+            <p>Escolha como o status da loja será exibido para os clientes.</p>
+
+            <div class="campo">
+                <label for="modoFuncionamento">Modo de funcionamento</label>
+
+                <select id="modoFuncionamento">
+                    <option value="automatico">Automático (seguir horários)</option>
+                    <option value="aberto">Forçar loja aberta</option>
+                    <option value="fechado">Forçar loja fechada</option>
+                </select>
+            </div>
+
+            <div id="configuracaoHorarios">
+
+                <h3>Horários da semana</h3>
+
+                <p>Ative os dias em que a loja funciona e informe os horários.</p>
+
+                <div id="listaHorarios">
+
+                    <div class="linhaHorario" data-dia="domingo">
+                        <label>
+                            <input type="checkbox" class="diaAtivo">
+                            Domingo
+                        </label>
+                        <input type="time" class="horaAbertura" aria-label="Abertura domingo" disabled>
+                        <span>até</span>
+                        <input type="time" class="horaFechamento" aria-label="Fechamento domingo" disabled>
+                    </div>
+
+                    <div class="linhaHorario" data-dia="segunda">
+                        <label>
+                            <input type="checkbox" class="diaAtivo">
+                            Segunda-feira
+                        </label>
+                        <input type="time" class="horaAbertura" aria-label="Abertura segunda-feira" disabled>
+                        <span>até</span>
+                        <input type="time" class="horaFechamento" aria-label="Fechamento segunda-feira" disabled>
+                    </div>
+
+                    <div class="linhaHorario" data-dia="terca">
+                        <label>
+                            <input type="checkbox" class="diaAtivo">
+                            Terça-feira
+                        </label>
+                        <input type="time" class="horaAbertura" aria-label="Abertura terça-feira" disabled>
+                        <span>até</span>
+                        <input type="time" class="horaFechamento" aria-label="Fechamento terça-feira" disabled>
+                    </div>
+
+                    <div class="linhaHorario" data-dia="quarta">
+                        <label>
+                            <input type="checkbox" class="diaAtivo">
+                            Quarta-feira
+                        </label>
+                        <input type="time" class="horaAbertura" aria-label="Abertura quarta-feira" disabled>
+                        <span>até</span>
+                        <input type="time" class="horaFechamento" aria-label="Fechamento quarta-feira" disabled>
+                    </div>
+
+                    <div class="linhaHorario" data-dia="quinta">
+                        <label>
+                            <input type="checkbox" class="diaAtivo">
+                            Quinta-feira
+                        </label>
+                        <input type="time" class="horaAbertura" aria-label="Abertura quinta-feira" disabled>
+                        <span>até</span>
+                        <input type="time" class="horaFechamento" aria-label="Fechamento quinta-feira" disabled>
+                    </div>
+
+                    <div class="linhaHorario" data-dia="sexta">
+                        <label>
+                            <input type="checkbox" class="diaAtivo">
+                            Sexta-feira
+                        </label>
+                        <input type="time" class="horaAbertura" aria-label="Abertura sexta-feira" disabled>
+                        <span>até</span>
+                        <input type="time" class="horaFechamento" aria-label="Fechamento sexta-feira" disabled>
+                    </div>
+
+                    <div class="linhaHorario" data-dia="sabado">
+                        <label>
+                            <input type="checkbox" class="diaAtivo">
+                            Sábado
+                        </label>
+                        <input type="time" class="horaAbertura" aria-label="Abertura sábado" disabled>
+                        <span>até</span>
+                        <input type="time" class="horaFechamento" aria-label="Fechamento sábado" disabled>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="button" id="salvarFuncionamento" class="botaoPrincipal">
+                Salvar funcionamento
+            </button>
+
+            <p id="mensagemFuncionamento" aria-live="polite"></p>
+
+        </section>
+
+        <!-- CONFIGURAÇÃO DE DELIVERY -->
         <section class="configuracaoEntrega">
 
             <div>
                 <h2>Disponibilidade de delivery</h2>
-
-                <p id="textoDelivery">
-                    Delivery desativado
-                </p>
+                <p id="textoDelivery">Delivery desativado</p>
             </div>
 
             <label class="interruptor">
                 <input type="checkbox" id="ativarDelivery">
-
                 <span class="deslizante"></span>
             </label>
 
         </section>
-
 
     </main>
 
     <footer>
         <span>
             Criado por
-            <a href="https://daviappsec.github.io/Meu-Site/">
-                Davi Moreno
-            </a>
+            <a href="https://daviappsec.github.io/Meu-Site/">Davi Moreno</a>
         </span>
     </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../assets/js/supabase.js"></script>
-<script src="script/cadastro.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase.js"></script>
+    <script src="script/produtos.js"></script>
 
 </body>
-
 </html>

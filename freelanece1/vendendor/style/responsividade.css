@@ -1,0 +1,230 @@
+
+/* =====================================
+   TABLETS - A PARTIR DE 600PX
+===================================== */
+
+@media (min-width: 600px) {
+
+    .cabecalho {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 5%;
+    }
+
+    .tituloPagina h2 {
+        font-size: 1.8rem;
+    }
+
+    .cadastroProduto,
+    .produtosCadastrados,
+    .configuracaoEntrega,
+    .configuracaoFuncionamento {
+        padding: 30px;
+    }
+
+    #listaProdutos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acoesProduto {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .linkProduto,
+    .botaoExcluirProduto {
+        flex: 1;
+    }
+
+    .configuracaoEntrega {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .linhaHorario {
+        grid-template-columns: minmax(140px, 1.2fr) minmax(110px, 1fr) auto minmax(110px, 1fr);
+    }
+
+    .linhaHorario label {
+        grid-column: auto;
+    }
+
+    .linhaHorario > span {
+        display: block;
+        color: var(--texto-secundario);
+        text-align: center;
+        font-size: 0.85rem;
+    }
+
+}
+
+/* =====================================
+   NOTEBOOKS - A PARTIR DE 900PX
+===================================== */
+
+@media (min-width: 900px) {
+
+    main {
+        margin-top: 45px;
+        margin-bottom: 45px;
+    }
+
+    .cadastroProduto,
+    .produtosCadastrados,
+    .configuracaoEntrega,
+    .configuracaoFuncionamento {
+        padding: 35px;
+    }
+
+    #formProduto {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        column-gap: 25px;
+        row-gap: 20px;
+    }
+
+    #formProduto > h2,
+    #formProduto > hr,
+    #formProduto > .secaoComplementos,
+    #formProduto > .botaoPrincipal,
+    #formProduto > .mensagemFormulario {
+        grid-column: 1 / -1;
+    }
+
+    #formProduto > .campo:first-of-type {
+        grid-row: span 3;
+    }
+
+    .visualizacaoImagem {
+        min-height: 220px;
+    }
+
+    .visualizacaoImagem img {
+        max-height: 200px;
+    }
+
+    .secaoComplementos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        column-gap: 25px;
+    }
+
+    .secaoComplementos h3,
+    .secaoComplementos > p,
+    .secaoComplementos .listaComplementos {
+        grid-column: 1 / -1;
+    }
+
+    .secaoComplementos .listaComplementos {
+        margin-top: 5px;
+    }
+
+    #listaProdutos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .configuracaoFuncionamento .campo {
+        width: 100%;
+    }
+
+    #listaHorarios {
+        gap: 12px;
+    }
+
+    .linhaHorario {
+        padding: 15px 18px;
+    }
+
+}
+
+/* =====================================
+   TELAS GRANDES - A PARTIR DE 1200PX
+===================================== */
+
+@media (min-width: 1200px) {
+
+    .cabecalho {
+        padding-left: max(5%, calc((100% - 1200px) / 2));
+        padding-right: max(5%, calc((100% - 1200px) / 2));
+    }
+
+    #listaProdutos {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cardProduto > img {
+        height: 210px;
+    }
+
+}
+
+/* =====================================
+   CELULARES PEQUENOS - ATÉ 380PX
+===================================== */
+
+@media (max-width: 380px) {
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .cabecalho {
+        padding: 18px 4%;
+    }
+
+    .cabecalho h1 {
+        font-size: 1.45rem;
+    }
+
+    .cadastroProduto,
+    .produtosCadastrados,
+    .configuracaoEntrega,
+    .configuracaoFuncionamento {
+        padding: 18px;
+    }
+
+    .tituloPagina h2 {
+        font-size: 1.35rem;
+    }
+
+    .linhaHorario {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .itemComplemento {
+        flex-wrap: wrap;
+    }
+
+    .itemComplemento img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .removerComplemento {
+        width: 100%;
+    }
+
+}
+
+/* =====================================
+   ACESSIBILIDADE
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
