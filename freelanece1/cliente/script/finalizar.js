@@ -32,13 +32,12 @@ const botaoEnviar = document.getElementById("button");
 // ======================================
 
 const CHAVE_PEDIDO = "pedido";
-const CHAVE_CONFIGURACOES = "acaiSistersConfiguracoes";
-
 const NUMERO_WHATSAPP = "557398525301";
 
 let pedidoAtual = null;
 let formaPagamento = "";
 let modalidadeEntrega = "";
+let deliveryAtivo = false;
 
 
 // ======================================
@@ -46,21 +45,31 @@ let modalidadeEntrega = "";
 // ======================================
 
 function formatarMoeda(valor) {
+
     return Number(valor || 0).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
     });
+
 }
 
 
 function lerLocalStorage(chave) {
+
     try {
+
         const valor = localStorage.getItem(chave);
+
         return valor ? JSON.parse(valor) : null;
+
     } catch (erro) {
+
         console.error(`Erro ao ler ${chave}:`, erro);
+
         return null;
+
     }
+
 }
 
 
@@ -77,10 +86,13 @@ function carregarPedido() {
         alert("Nenhum pedido foi encontrado. Escolha um produto novamente.");
 
         window.location.href = "./produtos.html";
+
         return false;
+
     }
 
     return true;
+
 }
 
 
@@ -102,6 +114,7 @@ function renderizarProduto() {
     valorAcai.textContent = `Valor: ${formatarMoeda(
         produto.precoBase * (produto.quantidade || 1)
     )}`;
+
 }
 
 
@@ -124,6 +137,7 @@ function renderizarAdicionais() {
         listaAdicionais.appendChild(mensagem);
 
         return;
+
     }
 
     adicionais.forEach(function(adicional) {
@@ -146,7 +160,9 @@ function renderizarAdicionais() {
         organizacao.appendChild(alinhamento);
 
         listaAdicionais.appendChild(organizacao);
+
     });
+
 }
 
 
@@ -175,6 +191,7 @@ function renderizarValores() {
 
     subtotalElemento.textContent = formatarMoeda(total);
     totalElemento.textContent = formatarMoeda(total);
+
 }
 
 
@@ -206,25 +223,22 @@ function iniciarDropdownPagamento() {
         });
 
     });
+
 }
 
 
 // ======================================
-// CONFIGURAÇÃO DO DELIVERY
+// ATUALIZAR INTERFACE DO DELIVERY
 // ======================================
 
-function verificarDelivery() {
-
-    const configuracoes = lerLocalStorage(CHAVE_CONFIGURACOES);
-
-    const deliveryAtivo = configuracoes?.deliveryAtivo === true;
+function atualizarInterfaceDelivery() {
 
     if (!deliveryAtivo) {
 
-        // Esconde a escolha de modalidade.
         dropdownEntrega.hidden = true;
 
-        // Define retirada como padrão.
+        entregaOptions.classList.remove("active");
+
         modalidadeEntrega = "Retirada no local";
 
         entregaBtn.innerHTML =
@@ -232,11 +246,80 @@ function verificarDelivery() {
 
         informacoesEntrega.hidden = true;
 
+        enderecoObservacoes.value = "";
+
         return;
+
     }
 
-    // Se o delivery estiver ativo, mostra as opções.
     dropdownEntrega.hidden = false;
+
+    // Só define uma modalidade padrão quando ainda não existe escolha.
+    if (!modalidadeEntrega) {
+
+        entregaBtn.innerHTML =
+            `Modalidade de entrega <span>⌄</span>`;
+
+    }
+
+    informacoesEntrega.hidden =
+        modalidadeEntrega !== "Entrega em domicílio";
+
+}
+
+
+// ======================================
+// CARREGAR CONFIGURAÇÃO DO DELIVERY
+// ======================================
+
+async function verificarDelivery() {
+
+    try {
+
+        const { data, error } = await window.supabaseClient
+            .from("configuracoes")
+            .select("delivery_ativo")
+            .order("id", { ascending: true })
+            .limit(1);
+
+        if (error) {
+
+            throw error;
+
+        }
+
+        const novoEstado = Boolean(
+            data &&
+            data.length > 0 &&
+            data[0].delivery_ativo === true
+        );
+
+        // Atualiza a interface somente quando o estado mudar.
+        if (novoEstado !== deliveryAtivo) {
+
+            deliveryAtivo = novoEstado;
+
+            atualizarInterfaceDelivery();
+
+        }
+
+        // Garante que a interface inicial seja configurada.
+        else if (!modalidadeEntrega) {
+
+            atualizarInterfaceDelivery();
+
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao carregar configuração do delivery:", erro);
+
+        // Em caso de falha, não libera a entrega.
+        deliveryAtivo = false;
+
+        atualizarInterfaceDelivery();
+
+    }
 
 }
 
@@ -261,7 +344,18 @@ function iniciarDropdownEntrega() {
 
         item.addEventListener("click", function() {
 
-            modalidadeEntrega = item.textContent.trim();
+            const modalidadeSelecionada = item.textContent.trim();
+
+            if (
+                modalidadeSelecionada === "Entrega em domicílio" &&
+                !deliveryAtivo
+            ) {
+
+                return;
+
+            }
+
+            modalidadeEntrega = modalidadeSelecionada;
 
             entregaBtn.innerHTML =
                 `${modalidadeEntrega} <span>⌄</span>`;
@@ -275,6 +369,7 @@ function iniciarDropdownEntrega() {
             } else {
 
                 informacoesEntrega.hidden = true;
+
                 enderecoObservacoes.value = "";
 
             }
@@ -293,11 +388,15 @@ function iniciarDropdownEntrega() {
 document.addEventListener("click", function(event) {
 
     if (!event.target.closest(".dropdown")) {
+
         pagamentoOptions.classList.remove("active");
+
     }
 
     if (!event.target.closest(".dropdown-entrega")) {
+
         entregaOptions.classList.remove("active");
+
     }
 
 });
@@ -377,6 +476,7 @@ function montarMensagem() {
     mensagem += "\nAguardo a confirmação do pedido.";
 
     return mensagem;
+
 }
 
 
@@ -384,18 +484,40 @@ function montarMensagem() {
 // ENVIAR PEDIDO PARA O WHATSAPP
 // ======================================
 
-function enviarPedido() {
+async function enviarPedido() {
 
     if (!formaPagamento) {
 
         alert("Escolha uma forma de pagamento.");
+
         return;
+
     }
+
+    // Consulta novamente antes de enviar o pedido.
+    await verificarDelivery();
 
     if (!modalidadeEntrega) {
 
         alert("Escolha uma modalidade de entrega.");
+
         return;
+
+    }
+
+    if (
+        modalidadeEntrega === "Entrega em domicílio" &&
+        !deliveryAtivo
+    ) {
+
+        alert("A entrega em domicílio está indisponível no momento.");
+
+        modalidadeEntrega = "Retirada no local";
+
+        atualizarInterfaceDelivery();
+
+        return;
+
     }
 
     if (
@@ -404,9 +526,11 @@ function enviarPedido() {
     ) {
 
         alert("Informe seu endereço para realizar a entrega.");
+
         enderecoObservacoes.focus();
 
         return;
+
     }
 
     const mensagem = montarMensagem();
@@ -414,7 +538,6 @@ function enviarPedido() {
     const url =
         `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 
-    // Atualiza os valores do pedido antes de sair da página.
     localStorage.setItem(CHAVE_PEDIDO, JSON.stringify(pedidoAtual));
 
     window.location.href = url;
@@ -426,18 +549,25 @@ function enviarPedido() {
 // INICIAR FINALIZAÇÃO
 // ======================================
 
-function iniciarFinalizacao() {
+async function iniciarFinalizacao() {
 
     if (!carregarPedido()) return;
 
     renderizarProduto();
+
     renderizarAdicionais();
+
     renderizarValores();
 
     iniciarDropdownPagamento();
 
-    verificarDelivery();
     iniciarDropdownEntrega();
+
+    // Consulta as configurações ao abrir a página.
+    await verificarDelivery();
+
+    // Atualiza automaticamente a cada 5 segundos.
+    setInterval(verificarDelivery, 5000);
 
     botaoEnviar.addEventListener("click", enviarPedido);
 

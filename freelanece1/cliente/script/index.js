@@ -1,65 +1,34 @@
 
-const CHAVE_CONFIGURACOES = 'acaiSistersConfiguracoes';
-
 const statusLoja = document.getElementById('statusLoja');
 
-function obterConfiguracoes() {
-    try {
-        const configuracoes = localStorage.getItem(CHAVE_CONFIGURACOES);
+let configuracoesLoja = null;
 
-        return configuracoes ? JSON.parse(configuracoes) : null;
+// Consulta as configurações salvas no Supabase.
+async function obterConfiguracoes() {
+    try {
+        const { data, error } = await window.supabaseClient
+            .from('configuracoes')
+            .select('funcionamento, delivery_ativo')
+            .order('id', { ascending: true })
+            .limit(1);
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data || data.length === 0) {
+            configuracoesLoja = null;
+            return null;
+        }
+
+        configuracoesLoja = data[0];
+
+        return configuracoesLoja;
+
     } catch (erro) {
         console.error('Erro ao carregar configurações da loja:', erro);
         return null;
     }
-}
-
-function verificarHorarioFuncionamento(funcionamento) {
-    const diasSemana = [
-        'domingo',
-        'segunda',
-        'terca',
-        'quarta',
-        'quinta',
-        'sexta',
-        'sabado'
-    ];
-
-    const agora = new Date();
-
-    const diaAtual = diasSemana[agora.getDay()];
-    const minutosAtuais = agora.getHours() * 60 + agora.getMinutes();
-
-    const horarios = funcionamento?.horarios;
-
-    if (!horarios) {
-        return false;
-    }
-
-    const horarioHoje = horarios[diaAtual];
-
-    if (!horarioHoje || !horarioHoje.ativo) {
-        return false;
-    }
-
-    const abertura = converterHorarioEmMinutos(horarioHoje.abertura);
-    const fechamento = converterHorarioEmMinutos(horarioHoje.fechamento);
-
-    if (abertura === null || fechamento === null || abertura === fechamento) {
-        return false;
-    }
-
-    // Funcionamento normal, sem atravessar a meia-noite.
-    if (fechamento > abertura) {
-        return minutosAtuais >= abertura && minutosAtuais < fechamento;
-    }
-
-    // Funcionamento que atravessa a meia-noite.
-    if (fechamento < abertura) {
-        return minutosAtuais >= abertura || minutosAtuais < fechamento;
-    }
-
-    return false;
 }
 
 function converterHorarioEmMinutos(horario) {
@@ -76,18 +45,96 @@ function converterHorarioEmMinutos(horario) {
     return horas * 60 + minutos;
 }
 
+function verificarHorarioFuncionamento(funcionamento) {
+    const diasSemana = [
+        'domingo',
+        'segunda',
+        'terca',
+        'quarta',
+        'quinta',
+        'sexta',
+        'sabado'
+    ];
+
+    const agora = new Date();
+
+    const diaAtual = diasSemana[agora.getDay()];
+    const diaAnterior = diasSemana[(agora.getDay() + 6) % 7];
+
+    const minutosAtuais = agora.getHours() * 60 + agora.getMinutes();
+
+    const horarios = funcionamento?.horarios;
+
+    if (!horarios) {
+        return false;
+    }
+
+    const horarioHoje = horarios[diaAtual];
+
+    if (horarioHoje?.ativo) {
+        const abertura = converterHorarioEmMinutos(horarioHoje.abertura);
+        const fechamento = converterHorarioEmMinutos(horarioHoje.fechamento);
+
+        if (abertura !== null && fechamento !== null && abertura !== fechamento) {
+
+            // Funcionamento normal.
+            if (fechamento > abertura) {
+                if (minutosAtuais >= abertura && minutosAtuais < fechamento) {
+                    return true;
+                }
+            }
+
+            // Funcionamento que atravessa a meia-noite.
+            if (fechamento < abertura && minutosAtuais >= abertura) {
+                return true;
+            }
+        }
+    }
+
+    // Verifica se o horário do dia anterior atravessa a meia-noite.
+    const horarioAnterior = horarios[diaAnterior];
+
+    if (horarioAnterior?.ativo) {
+        const aberturaAnterior = converterHorarioEmMinutos(horarioAnterior.abertura);
+        const fechamentoAnterior = converterHorarioEmMinutos(horarioAnterior.fechamento);
+
+        if (
+            aberturaAnterior !== null &&
+            fechamentoAnterior !== null &&
+            fechamentoAnterior < aberturaAnterior &&
+            minutosAtuais < fechamentoAnterior
+        ) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function atualizarStatus(aberta) {
+    if (!statusLoja) return;
+
+    statusLoja.textContent = aberta ? 'Aberto' : 'Fechado';
+
+    statusLoja.classList.toggle('aberto', aberta);
+    statusLoja.classList.toggle('fechado', !aberta);
+
+    statusLoja.setAttribute(
+        'aria-label',
+        aberta ? 'A loja está aberta' : 'A loja está fechada'
+    );
+}
+
 function verificarFuncionamento() {
     if (!statusLoja) return;
 
-    const configuracoes = obterConfiguracoes();
-
-    // Se ainda não houver configurações, a loja aparece fechada.
-    if (!configuracoes?.funcionamento) {
+    // Sem configurações, a loja aparece fechada.
+    if (!configuracoesLoja?.funcionamento) {
         atualizarStatus(false);
         return;
     }
 
-    const funcionamento = configuracoes.funcionamento;
+    const funcionamento = configuracoesLoja.funcionamento;
     const modo = funcionamento.modo;
 
     let lojaAberta = false;
@@ -103,27 +150,21 @@ function verificarFuncionamento() {
     atualizarStatus(lojaAberta);
 }
 
-function atualizarStatus(aberta) {
-    statusLoja.textContent = aberta ? 'Aberto' : 'Fechado';
-
-    statusLoja.classList.toggle('aberto', aberta);
-    statusLoja.classList.toggle('fechado', !aberta);
-
-    statusLoja.setAttribute(
-        'aria-label',
-        aberta ? 'A loja está aberta' : 'A loja está fechada'
-    );
+// Carrega as configurações e atualiza o status.
+async function atualizarFuncionamento() {
+    await obterConfiguracoes();
+    verificarFuncionamento();
 }
 
-// Verifica assim que a página carrega.
-verificarFuncionamento();
+// Executa quando a página carrega.
+atualizarFuncionamento();
 
-// Atualiza o status a cada minuto.
-setInterval(verificarFuncionamento, 60000);
+// Atualiza as configurações a cada minuto.
+setInterval(atualizarFuncionamento, 60000);
 
-// Atualiza também quando as configurações mudarem em outra aba.
-window.addEventListener('storage', (evento) => {
-    if (evento.key === CHAVE_CONFIGURACOES) {
-        verificarFuncionamento();
+// Atualiza quando o usuário retorna à página.
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+        atualizarFuncionamento();
     }
 });

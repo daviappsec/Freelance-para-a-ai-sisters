@@ -331,3 +331,9 @@ input:focus {
     pointer-events: painted;
     transition: 1s;
 }
+
+/* Respeita o atributo hidden dos elementos */
+#dropdown-entrega[hidden],
+#informacoesEntrega[hidden] {
+    display: none !important;
+}

@@ -42,14 +42,26 @@
     const salvarFuncionamento = document.getElementById("salvarFuncionamento");
     const mensagemFuncionamento = document.getElementById("mensagemFuncionamento");
 
-    const CHAVE_CONFIGURACOES = "acaiSistersConfiguracoes";
-
     // ==========================================
     // SUPABASE
     // ==========================================
 
     const bancoDados = window.supabaseClient;
     const BUCKET = "acai-sisters";
+
+    // ==========================================
+    // ESTADO DAS CONFIGURAÇÕES
+    // ==========================================
+
+    let idConfiguracao = null;
+
+    let configuracoesLoja = {
+        funcionamento: {
+            modo: "automatico",
+            horarios: {}
+        },
+        delivery_ativo: true
+    };
 
     // ==========================================
     // ARMAZENAMENTO TEMPORÁRIO
@@ -629,7 +641,6 @@
                 botaoExcluir.classList.add("botaoExcluirProduto");
                 botaoExcluir.textContent = "Apagar produto";
 
-
                 botaoExcluir.addEventListener("click", async function () {
 
                     const confirmar = confirm(
@@ -645,7 +656,6 @@
 
                     try {
 
-                        // 1. Buscar imagens dos complementos
                         const { data: adicionais, error: erroAdicionais } =
                             await bancoDados
                                 .from("complementos")
@@ -656,7 +666,6 @@
                             throw erroAdicionais;
                         }
 
-                        // 2. Excluir primeiro os complementos
                         const { error: erroExcluirComplementos } = await bancoDados
                             .from("complementos")
                             .delete()
@@ -666,7 +675,6 @@
                             throw erroExcluirComplementos;
                         }
 
-                        // 3. Excluir o produto
                         const { data: produtoExcluido, error: erroExcluirProduto } =
                             await bancoDados
                                 .from("produtos")
@@ -684,7 +692,6 @@
                             );
                         }
 
-                        // 4. Remover imagens do Storage
                         const caminhos = [
                             produto.imagem_path,
                             ...(adicionais || []).map(function (item) {
@@ -702,7 +709,6 @@
                             );
                         }
 
-                        // 5. Atualizar a lista
                         await renderizarProdutos();
 
                     } catch (erro) {
@@ -719,7 +725,6 @@
                     }
 
                 });
-
 
                 informacoes.append(titulo, descricao, preco);
                 acoes.append(link, botaoExcluir);
@@ -741,37 +746,88 @@
     }
 
     // ==========================================
-    // CONFIGURAÇÕES NO LOCALSTORAGE
+    // CONFIGURAÇÕES NO SUPABASE
     // ==========================================
 
-    function obterConfiguracoes() {
+    async function carregarConfiguracoes() {
 
-        try {
+        const { data, error } = await bancoDados
+            .from("configuracoes")
+            .select("id, funcionamento, delivery_ativo")
+            .order("id", { ascending: true })
+            .limit(1);
 
-            const dados = localStorage.getItem(CHAVE_CONFIGURACOES);
+        if (error) {
+            throw error;
+        }
 
-            if (!dados) {
-                return {};
-            }
+        if (data && data.length > 0) {
 
-            return JSON.parse(dados) || {};
+            const registro = data[0];
 
-        } catch (erro) {
+            idConfiguracao = registro.id;
 
-            console.error("Erro ao ler configurações:", erro);
+            configuracoesLoja = {
+                funcionamento: registro.funcionamento || {
+                    modo: "automatico",
+                    horarios: {}
+                },
+                delivery_ativo: registro.delivery_ativo
+            };
 
-            return {};
+        } else {
+
+            idConfiguracao = null;
+
+            configuracoesLoja = {
+                funcionamento: {
+                    modo: "automatico",
+                    horarios: {}
+                },
+                delivery_ativo: true
+            };
 
         }
 
+        carregarFuncionamento();
+        carregarDelivery();
+
     }
 
-    function salvarConfiguracoes(configuracoes) {
+    async function salvarConfiguracoes() {
 
-        localStorage.setItem(
-            CHAVE_CONFIGURACOES,
-            JSON.stringify(configuracoes)
-        );
+        const dados = {
+            funcionamento: configuracoesLoja.funcionamento,
+            delivery_ativo: configuracoesLoja.delivery_ativo,
+            atualizado_em: new Date().toISOString()
+        };
+
+        let resultado;
+
+        if (idConfiguracao !== null) {
+
+            resultado = await bancoDados
+                .from("configuracoes")
+                .update(dados)
+                .eq("id", idConfiguracao)
+                .select("id")
+                .single();
+
+        } else {
+
+            resultado = await bancoDados
+                .from("configuracoes")
+                .insert(dados)
+                .select("id")
+                .single();
+
+        }
+
+        if (resultado.error) {
+            throw resultado.error;
+        }
+
+        idConfiguracao = resultado.data.id;
 
     }
 
@@ -781,8 +837,7 @@
 
     function carregarFuncionamento() {
 
-        const configuracoes = obterConfiguracoes();
-        const funcionamento = configuracoes.funcionamento || {};
+        const funcionamento = configuracoesLoja.funcionamento || {};
 
         modoFuncionamento.value = funcionamento.modo || "automatico";
 
@@ -851,7 +906,7 @@
     // SALVAR FUNCIONAMENTO
     // ==========================================
 
-    salvarFuncionamento.addEventListener("click", function () {
+    salvarFuncionamento.addEventListener("click", async function () {
 
         const horarios = {};
         let horarioInvalido = false;
@@ -887,16 +942,20 @@
 
         }
 
-        const configuracoes = obterConfiguracoes();
+        const botao = salvarFuncionamento;
+        const textoOriginal = botao.textContent;
 
-        configuracoes.funcionamento = {
+        botao.disabled = true;
+        botao.textContent = "Salvando...";
+
+        configuracoesLoja.funcionamento = {
             modo: modoFuncionamento.value,
             horarios: horarios
         };
 
         try {
 
-            salvarConfiguracoes(configuracoes);
+            await salvarConfiguracoes();
 
             mensagemFuncionamento.textContent =
                 "Configurações de funcionamento salvas com sucesso.";
@@ -908,9 +967,14 @@
             console.error("Erro ao salvar funcionamento:", erro);
 
             mensagemFuncionamento.textContent =
-                "Não foi possível salvar as configurações.";
+                "Não foi possível salvar as configurações. Verifique o Console.";
 
             mensagemFuncionamento.style.color = "red";
+
+        } finally {
+
+            botao.disabled = false;
+            botao.textContent = textoOriginal;
 
         }
 
@@ -922,10 +986,7 @@
 
     function carregarDelivery() {
 
-        const configuracoes = obterConfiguracoes();
-        const deliveryAtivo = configuracoes.deliveryAtivo === true;
-
-        ativarDelivery.checked = deliveryAtivo;
+        ativarDelivery.checked = configuracoesLoja.delivery_ativo === true;
 
         atualizarTextoDelivery();
 
@@ -939,26 +1000,34 @@
 
     }
 
-    ativarDelivery.addEventListener("change", function () {
+    ativarDelivery.addEventListener("change", async function () {
 
-        const configuracoes = obterConfiguracoes();
+        const estadoAnterior = configuracoesLoja.delivery_ativo;
 
-        configuracoes.deliveryAtivo = ativarDelivery.checked;
+        configuracoesLoja.delivery_ativo = ativarDelivery.checked;
+
+        ativarDelivery.disabled = true;
 
         try {
 
-            salvarConfiguracoes(configuracoes);
+            await salvarConfiguracoes();
+
             atualizarTextoDelivery();
 
         } catch (erro) {
 
             console.error("Erro ao salvar delivery:", erro);
 
-            ativarDelivery.checked = !ativarDelivery.checked;
+            configuracoesLoja.delivery_ativo = estadoAnterior;
+            ativarDelivery.checked = estadoAnterior;
 
             atualizarTextoDelivery();
 
             alert("Não foi possível salvar a configuração de delivery.");
+
+        } finally {
+
+            ativarDelivery.disabled = false;
 
         }
 
@@ -991,9 +1060,20 @@
 
         await renderizarProdutos();
 
-        carregarFuncionamento();
+        try {
 
-        carregarDelivery();
+            await carregarConfiguracoes();
+
+        } catch (erro) {
+
+            console.error("Erro ao carregar configurações da loja:", erro);
+
+            mensagemFuncionamento.textContent =
+                "Não foi possível carregar as configurações da loja.";
+
+            mensagemFuncionamento.style.color = "red";
+
+        }
 
     }
 

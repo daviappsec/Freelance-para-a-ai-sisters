@@ -12,11 +12,11 @@
     <link rel="stylesheet" href="style/responsividade.css">
 
 
-   <link rel="shortcut icon" href="../assets/imagens/favicon-32x32.png" type="image/x-icon">
+    <link rel="shortcut icon" href="../assets/imagens/favicon-32x32.png" type="image/x-icon">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body> 
+<body>
 
     <header>
 
@@ -31,7 +31,7 @@
             <div class="fotoDaOpcaoSelecionada">
 
                 <!-- FOTO DO PRODUTO SELECIONADO -->
-                <img src="../assets/imagens/copodeacai.png" alt="Foto do açaí">
+                <img alt="Foto do açaí">
 
             </div>
 
@@ -65,47 +65,7 @@
     <main>
 
         <section class="opcoesDeAdicionais">
-
-            <!-- COMPLEMENTO -->
-            <article class="adicional" data-id="leite-po">
-
-                <!-- IMAGEM DO COMPLEMENTO -->
-                <div class="imagemAdicional">
-
-                    <img src="../assets/imagens/tigela.png" alt="Leite em pó">
-
-                </div>
-
-                <!-- INFORMAÇÕES DO COMPLEMENTO -->
-                <div class="informacoesAdicional">
-
-                    <h3 class="nomeAdicional">
-                        Leite em pó
-                    </h3>
-
-                    <span class="precoAdicional" data-preco="2.00">
-                        R$ 2,00
-                    </span>
-
-                </div>
-
-                <!-- CONTROLE DE QUANTIDADE -->
-                <div class="quantidadeAdicional">
-
-                    <button type="button" class="diminuir" aria-label="Diminuir quantidade de leite em pó">
-                        −
-                    </button>
-
-                    <span class="quantidade">0</span>
-
-                    <button type="button" class="aumentar" aria-label="Aumentar quantidade de leite em pó">
-                        +
-                    </button>
-
-                </div>
-
-            </article>
-
+            <p>Carregando adicionais...</p>
         </section>
 
         <!-- BOTÃO PARA AVANÇAR -->
@@ -138,15 +98,15 @@
         </span>
 
     </footer>
-<script>
-    lucide.createIcons()
-</script>
+    <script>
+        lucide.createIcons()
+    </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../assets/js/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase.js"></script>
 
-<script src="./script/opcoes.js"></script>
-    
+    <script src="./script/opcoes.js"></script>
+
 </body>
 
 </html>
