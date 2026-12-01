@@ -41,6 +41,7 @@ select {
     font: inherit;
 }
 
+
 button {
     cursor: pointer;
 }
@@ -673,6 +674,17 @@ hr {
 .interruptor input:focus-visible + .deslizante {
     outline: 3px solid rgba(114, 0, 138, 0.25);
     outline-offset: 3px;
+}
+
+.cabecalho2 {
+       padding: 10px 16px;
+    background: var(--dourado);
+    color: var(--roxo-escuro);
+    border-radius: 8px;
+    font-weight: 800;
+    transition: 0.2s;
+    text-align: center;
+    width: 90%;
 }
 
 /* =====================================
