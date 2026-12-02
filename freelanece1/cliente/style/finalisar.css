@@ -27,6 +27,7 @@ h1 {
 
 main {
     padding: 0px;
+    margin: 0px;
     display: flex;
     flex-direction: column;
 }
@@ -36,32 +37,31 @@ main {
     flex-direction: row;
     justify-content: space-around;
     align-items: center;
-    margin: 13px 0px;
+    margin: 7px 0px;
     text-transform: uppercase;
 }
 
 img {
     width: 130px;
     border-radius: 10px;
-
 }
 
 .ultimaDescricaoDoPedido {
     display: flex;
     flex-direction: column;
-    margin: 0px 10px 0px 0px;
+    margin: 0px 5px 0px 0px;
 }
 
 .ultimaDescricaoDoPedido h2,
 span {
     font-size: 1rem;
-    margin-bottom: 7px;
+    margin-bottom: 3px;
     font-weight: bold;
 }
 
 hr {
     border: none;
-    height: 3px;
+    height: 2px;
     width: 100%;
 
     background: linear-gradient(to right,
@@ -69,7 +69,7 @@ hr {
             var(--roxo-degrader),
             transparent);
 
-    margin: 7px;
+    margin: 3px;
     font-weight: bold;
 
 }
@@ -78,8 +78,6 @@ hr {
     display: flex;
     flex-direction: column;
     margin: 10px;
-    display: flex;
-    flex-direction: column;
     border: 6px solid var(--roxo-degrader);
     border-radius: 10px;
     padding: 7px;
@@ -87,12 +85,12 @@ hr {
 
 h3 {
     text-align: center;
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     margin: 18px;
     text-transform: uppercase;
     font-weight: bolder;
     font-family: var(--fonte-titulos);
-    color: var(--roxo-degrader);
+    color: var(--roxo-escuro);
 }
 
 .ultimaDescricaoDosAdicionais {
@@ -100,12 +98,8 @@ h3 {
     flex-direction: column;
 }
 
-h2 {
-    font-size: 1.2rem;
-}
-
 .organizacao p {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
     text-transform: capitalize;
 }
 
@@ -129,7 +123,8 @@ h2 {
 }
 
 .tituloDoTotal h3 {
-    margin: 10px;
+    margin: 20px;
+    font-size: 1.4rem;
 }
 
 .total {
@@ -143,13 +138,13 @@ h2 {
 .total p {
     font-size: 1.3rem;
     font-weight: bold;
-    margin: 3px;
+    margin: 5px;
     color: var(--roxo-escuro);
     text-align: center;
 }
 
 .total span {
-    font-weight: bolder;
+    font-weight: bold;
 }
 
 .dropdown {
@@ -164,7 +159,7 @@ h2 {
     border-radius: 8px;
     cursor: pointer;
     font-size: 1.2rem;
-    margin-bottom: 10px;
+    margin: 15px 0px;
 
 
     display: flex;
@@ -177,13 +172,14 @@ h2 {
 .dropdown-options {
     display: none;
     position: absolute;
-    bottom: 120%;
+    bottom: 90%;
     width: 100%;
 
-    background: var(--roxo-degrader-claro);
+    background: rgb(0, 0, 0);
     border-radius: 14px;
     overflow: hidden;
-    color: var(--texto-principal);
+    color: white;
+    text-align: center;
 }
 
 .dropdown-options-entrega {
@@ -196,6 +192,8 @@ h2 {
     overflow: hidden;
     font-weight: bold;
     font-size: 1.4rem;
+    text-transform: capitalize;
+
 }
 
 .dropdown-options.active {
@@ -209,12 +207,8 @@ h2 {
 
 .option:hover {
     background: var(--roxo-escuro);
-    color: var(--texto-claro);
-    transition: 1s;
+    transition: 1.4s;
 }
-
-
-
 
 
 .dropdown-entrega {
@@ -241,13 +235,17 @@ h2 {
 .dropdown-options-entrega {
     display: none;
     position: absolute;
-    top: 110%;
+    top: 90%;
     width: 100%;
-    background: var(--roxo-degrader-claro);
+    background: black;
     border-radius: 8px;
+    color: white;
     overflow: hidden;
     font-weight: bold;
     font-size: 1.4rem;
+    text-align: center;
+    text-transform: capitalize;
+
 }
 
 .dropdown-options.active {
@@ -260,7 +258,6 @@ h2 {
 
 .option-entrega {
     padding: 12px;
-    color: var(--texto-principal);
     cursor: pointer;
     font-weight: 100;
 }
@@ -269,7 +266,46 @@ h2 {
     background: var(--roxo-escuro);
     color: var(--texto-claro);
     border-radius: 10px;
-    transition: 1s;
+    transition: 1.4s;
+}
+
+
+
+/* ÁREA DE ENDEREÇO E OBSERVAÇÕES */
+#informacoesEntrega[hidden] {
+    display: none !important;
+}
+
+#informacoesEntrega:not([hidden]) {
+    display: block;
+    width: 90%;
+    margin-bottom: 15px;
+}
+
+/* CAMPO DE TEXTO */
+#enderecoObservacoes {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 7px;
+
+    box-sizing: border-box;
+    resize: vertical;
+
+    font-family: var(--fonte-principal);
+    font-size: 1rem;
+    color: var(--texto-principal);
+
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-padrao);
+    outline: none;
+}
+
+/* QUANDO O CAMPO ESTIVER SELECIONADO */
+#enderecoObservacoes:focus {
+    border-color: var(--roxo-principal);
+    box-shadow: 0 0 0 2px var(--roxo-degrader);
 }
 
 .input {
@@ -300,6 +336,7 @@ input:focus {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    margin-top: 0px;
 }
 
 .finalisarEEntregarPedido>.button {
@@ -337,3 +374,4 @@ input:focus {
 #informacoesEntrega[hidden] {
     display: none !important;
 }
+

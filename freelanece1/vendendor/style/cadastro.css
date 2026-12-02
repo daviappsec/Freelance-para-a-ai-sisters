@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -83,7 +82,7 @@ a {
     font-size: 0.95rem;
 }
 
-.cabecalho > a {
+.cabecalho>a {
     padding: 10px 16px;
     background: var(--dourado);
     color: var(--roxo-escuro);
@@ -92,7 +91,7 @@ a {
     transition: 0.2s;
 }
 
-.cabecalho > a:hover {
+.cabecalho>a:hover {
     background: #ffd04d;
     transform: translateY(-2px);
 }
@@ -138,19 +137,19 @@ main {
     box-shadow: var(--sombra);
 }
 
-.cadastroProduto > h2,
-.produtosCadastrados > h2,
+.cadastroProduto>h2,
+.produtosCadastrados>h2,
 .configuracaoEntrega h2,
-.configuracaoFuncionamento > h2 {
+.configuracaoFuncionamento>h2 {
     font-family: 'Poppins', sans-serif;
     color: var(--roxo-escuro);
     font-size: 1.3rem;
     margin-bottom: 8px;
 }
 
-.configuracaoFuncionamento > p,
+.configuracaoFuncionamento>p,
 .configuracaoEntrega p,
-.secaoComplementos > p {
+.secaoComplementos>p {
     color: var(--texto-secundario);
     margin-bottom: 20px;
     font-size: 0.95rem;
@@ -409,7 +408,7 @@ hr {
     box-shadow: var(--sombra);
 }
 
-.cardProduto > img {
+.cardProduto>img {
     width: 100%;
     height: 190px;
     object-fit: cover;
@@ -486,11 +485,11 @@ hr {
     gap: 16px;
 }
 
-.configuracaoFuncionamento > h2 {
+.configuracaoFuncionamento>h2 {
     margin-bottom: 0;
 }
 
-.configuracaoFuncionamento > p {
+.configuracaoFuncionamento>p {
     margin-bottom: 0;
 }
 
@@ -529,7 +528,7 @@ hr {
     font-size: 1.1rem;
 }
 
-#configuracaoHorarios > p {
+#configuracaoHorarios>p {
     color: var(--texto-secundario);
     font-size: 0.9rem;
 }
@@ -571,7 +570,7 @@ hr {
     cursor: pointer;
 }
 
-.linhaHorario > input[type="time"] {
+.linhaHorario>input[type="time"] {
     width: 100%;
     min-width: 0;
     min-height: 42px;
@@ -584,18 +583,18 @@ hr {
     color: var(--texto-principal);
 }
 
-.linhaHorario > input[type="time"]:focus {
+.linhaHorario>input[type="time"]:focus {
     outline: 2px solid rgba(114, 0, 138, 0.18);
     border-color: var(--roxo-principal);
 }
 
-.linhaHorario > input[type="time"]:disabled {
+.linhaHorario>input[type="time"]:disabled {
     background: #EEEAF0;
     color: #999;
     cursor: not-allowed;
 }
 
-.linhaHorario > span {
+.linhaHorario>span {
     display: none;
 }
 
@@ -663,28 +662,28 @@ hr {
     transition: 0.25s;
 }
 
-.interruptor input:checked + .deslizante {
+.interruptor input:checked+.deslizante {
     background: var(--roxo-principal);
 }
 
-.interruptor input:checked + .deslizante::before {
+.interruptor input:checked+.deslizante::before {
     transform: translateX(27px);
 }
 
-.interruptor input:focus-visible + .deslizante {
+.interruptor input:focus-visible+.deslizante {
     outline: 3px solid rgba(114, 0, 138, 0.25);
     outline-offset: 3px;
 }
 
 .cabecalho2 {
-       padding: 10px 16px;
+    padding: 10px 16px;
     background: var(--dourado);
     color: var(--roxo-escuro);
     border-radius: 8px;
     font-weight: 800;
     transition: 0.2s;
     text-align: center;
-    width: 90%;
+    width: 100%;
 }
 
 /* =====================================

@@ -53,6 +53,7 @@ main {
     display: flex;
     flex-direction: column;
     flex: 1;
+    margin: 0px 10px;
 }
 
 .imagemAcai {
@@ -68,16 +69,17 @@ main {
 .status {
     color: var(--texto-principal);
     position: absolute;
-    top: 13%;
-    left: 92%;
+    top: 19%;
+    left: 88%;
     transform: translate(-50%, -50%);
 
     text-align: center;
     z-index: 1;
 
     background-color: var(--texto-claro);
-    padding: 3px;
+    padding: 5px;
     border-radius: 10px;
+    font-weight: bold;
 }
 
 header {
@@ -126,17 +128,15 @@ header {
 }
 
 .localizacao {
-    margin: 30px;
-    margin-top: 40px;
-    display: flex;
-    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
 
-
-    text-align: center;
     background-color: var(--fundo-card);
     color: var(--texto-principal);
 
     border-radius: 10px;
+    padding: 20px 15px;
+    width: 100%;
 }
 
 
@@ -147,13 +147,12 @@ header {
     align-items: center;
 
     font-size: 1rem;
-    background-color: var(--fundo-card);
     color: var(--texto-principal);
 
     text-decoration: none;
-    padding: 15px;
+
     border-radius: 10px;
-    gap: 12px;
+    gap: 7px;
 
 
 }
@@ -167,10 +166,11 @@ header {
     transition: 0.3s ease;
 }
 
-.localizacao a:hover {
+.localizacao:hover {
     background-color: var(--cor-destaque);
     transform: translateY(-4px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.248);
+    transition: 1s;
     pointer-events: painted;
 }
 
@@ -180,16 +180,17 @@ header {
     align-items: center;
     justify-content: center center;
 
-    margin-top: 30px;
-    width: 100%;
-
-    gap: 8px;
+    margin-top: 50px;
 
     padding: 5px 0px;
+
+    width: 100%;
+    max-width: 600px;
+    padding: 0 15px;
 }
 
 .navPaginaPrincipal>div {
-    width: 80%;
+    width: 90%;
 }
 
 
@@ -227,6 +228,7 @@ header {
     transition: 0.3s ease;
     pointer-events: painted;
 }
+
 
 footer {
     background-color: var(--fundo-card);

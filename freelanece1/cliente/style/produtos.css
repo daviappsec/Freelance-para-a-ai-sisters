@@ -1,4 +1,3 @@
-
 @charset "UTF-8";
 
 /* RESET */
@@ -13,6 +12,10 @@ header section {
     position: relative;
 }
 
+main {
+    margin: 0px 10px;
+}
+
 /* TÍTULO SOBRE O HEADER */
 .itemTitulo {
     background-color: #e9d5f2b9;
@@ -21,7 +24,7 @@ header section {
 
     position: absolute;
     top: 20%;
-   right: 30%;
+    right: 30%;
     transform: translate(-50%, -50%);
 
     text-align: center;
@@ -94,62 +97,110 @@ header section {
     color: var(--roxo-principal);
 }
 
-/* TÍTULO DOS PRODUTOS */
-.titulosProdutos {
+/* TÍTULO DA PÁGINA */
+h1 {
     text-align: center;
-    margin: 10px;
-    color: var(--roxo-escuro);
-    font-weight: bold;
-    font-family: var(--font-titulos);
+    margin: 20px;
 }
+
 
 /* CARD DOS PRODUTOS */
 .produtoAcai {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto auto auto;
     align-items: center;
-    gap: 15px;
-
-    margin: 10px 15px;
+    padding: 15px;
+    background-color: rgba(232, 217, 243, 0.542);
+    gap: 7px;
+    border-radius: 10px;
+    margin-bottom: 30px;
 }
 
 /* IMAGEM DO PRODUTO */
 .produtoAcai img {
-    width: 37%;
-    height: 180px;
-
+    width: 100%;
     object-fit: cover;
     border-radius: 15px;
-    flex-shrink: 0;
+    grid-column: 1;
+    grid-row: 2;
 }
 
-/* DESCRIÇÃO DO PRODUTO */
+/* INFORMAÇÕES DO PRODUTO */
 .descricaoDoProduto {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-
-    flex: 1;
-    min-width: 0;
-
-    align-items: center;
+    display: contents;
+    font-family: var(--fonte-titulos);
+    font-size: 1.1rem;
+    text-align: center;
 }
 
-.descricaoDoProduto p {
-    text-align: justify;
+/* TÍTULO */
+.tituloDoAcai {
+    grid-column: 1 / -1;
+    grid-row: 1;
 
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 5;
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 5px 0px;
+}
+
+/* DESCRIÇÃO */
+.descricaoDoAcai {
+    grid-column: 2;
+    grid-row: 2;
+
+    text-align: justify;
+    min-width: 0;
+    margin: 0;
     overflow: hidden;
 }
 
-/* TÍTULO DO AÇAÍ */
-.descricaoDoProduto .tituloDoAcai {
-    font-family: var(--font-titulos);
-    font-size: 1.5rem;
-    margin: 0;
+/* VALOR */
+.valorDoacai {
+    grid-column: 1 / -1;
+    grid-row: 3;
+
+    display: block;
+    width: 100%;
     text-align: center;
+    font-size: 1.3rem;
+    margin-top: 6px;
+}
+
+/* BOTÃO ESCOLHER */
+.divButaoEscolherProduto {
+    grid-column: 1 / -1;
+    grid-row: 4;
+
+    background-color: var(--roxo-escuro);
+    padding: 5px;
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.butaoEscolherProduto {
+    font-size: 1.2rem;
+    color: var(--texto-claro);
+    text-decoration: none;
+    display: block;
+    padding: 7px;
+}
+
+.divButaoEscolherProduto:hover {
+    background-color: #2a0133;
+    transform: translateY(-3px);
+    transition: 1s;
+}
+
+.produtoAcai:hover {
+    background-color: var(--cor-destaque);
+    transform: translateY(-2px);
+    background-color: hsl(274, 80%, 88%);
+    transition: 1s;
 }
 
 /* LINHAS DIVISÓRIAS */
@@ -158,33 +209,12 @@ hr {
     height: 2px;
     width: 100%;
 
-    background: linear-gradient(
-        to right,
-        transparent,
-        var(--roxo-claro),
-        transparent
-    );
+    background: linear-gradient(to right,
+            transparent,
+            var(--roxo-claro),
+            transparent);
 
     margin: 3px 0;
-}
-
-/* BOTÃO ESCOLHER */
-.divButaoEscolherProduto {
-    background-color: var(--roxo-escuro);
-
-    padding: 5px;
-    width: 80%;
-
-    text-align: center;
-    margin-top: 10px;
-    border-radius: 10px;
-}
-
-.butaoEscolherProduto {
-    color: var(--texto-claro);
-    text-decoration: none;
-    display: block;
-    padding: 7px;
 }
 
 /* DIVISÓRIA ENTRE PRODUTOS */
@@ -193,41 +223,8 @@ hr {
     height: 1px;
     width: 100%;
 
-    background: linear-gradient(
-        to right,
-        transparent,
-        var(--roxo-escuro),
-        transparent
-    );
-}
-
-/* RESPONSIVIDADE */
-@media (max-width: 600px) {
-
-    .itemTitulo {
-        font-size: 1.5rem;
-        left: 25%;
-    }
-
-    .produtoAcai {
-        gap: 10px;
-        margin: 10px;
-    }
-
-    .produtoAcai img {
-        width: 37%;
-        height: 160px;
-    }
-
-    .descricaoDoProduto {
-        font-size: 14px;
-    }
-
-    .descricaoDoProduto .tituloDoAcai {
-        font-size: 1.2rem;
-    }
-
-    .divButaoEscolherProduto {
-        width: 100%;
-    }
+    background: linear-gradient(to right,
+            transparent,
+            var(--roxo-escuro),
+            transparent);
 }

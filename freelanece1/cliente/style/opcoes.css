@@ -10,6 +10,7 @@
 main {
     padding: 10px;
 }
+
 .descricaoDoProdutoEscolhido {
 
     display: flex;
@@ -20,8 +21,8 @@ main {
     margin: 10px 0px 3px 10px;
     background-color: rgb(255, 255, 255);
     width: 10%;
-    border-radius: 70%;
-    padding: 5px;
+    border-radius: 50%;
+    padding: 1%;
     text-align: center;
     position: absolute;
 }
@@ -35,13 +36,12 @@ main {
 .fotoDaOpcaoSelecionada img {
     object-fit: cover;
     width: 100%;
-    height: 10%;
 }
 
 .descricaoDoAcaiSelecionado {
-    margin: 25px;
+    margin: 25px 10px;
     border: 3px solid var(--roxo-claro);
-    padding: 17px;
+    padding: 15px;
     border-radius: 20px;
 
     display: flex;
@@ -60,19 +60,20 @@ main {
 }
 
 .descricaoDoAcaiSelecionado p {
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: bold;
     text-align: center;
+    margin-bottom: 5px;
 }
 
 .descricaoDoAcaiSelecionado>span {
-    font-size: 1rem;
+    font-size: 1.2rem;
     font-weight: bolder;
     display: block;
     text-align: center;
     border: 3px solid black;
     width: 50%;
-    padding: 5px;
+    padding: 7px;
     border-radius: 10px;
 }
 
@@ -88,24 +89,13 @@ hr {
 }
 
 h2 {
+    text-transform: uppercase;
     font-family: var(--fonte-titulo);
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     text-align: center;
-    margin: 0px 10px;
+    margin: 10px 10px;
     color: #873baa;
     font-weight: bolder;
-}
-
-.adicional {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 10px;
-
-    font-size: 1.3rem;
-    margin-top: 10px;
 }
 
 .quantidadeAdicional {
@@ -122,14 +112,13 @@ h2 {
 
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
 
-    padding: 12px;
+    padding: 10px;
 
     background: #FFFFFF;
 
-    border: 1px solid #E8E1EB;
-    border-radius: 10px;
+    border-radius: 15px;
 
     box-shadow: 0 4px 12px rgba(67, 0, 82, 0.08);
 
@@ -139,14 +128,14 @@ h2 {
 /* IMAGEM DO COMPLEMENTO */
 
 .imagemAdicional {
-    width: 85px;
-    height: 85px;
+    width: 95px;
+    height: 95px;
 
     flex-shrink: 0;
 
     overflow: hidden;
 
-    border-radius: 8px;
+    border-radius: 5px;
 }
 
 .imagemAdicional img {
@@ -171,7 +160,7 @@ h2 {
 
 .nomeAdicional {
     color: #430052;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
 }
 
 .precoAdicional {
@@ -186,6 +175,7 @@ h2 {
     align-items: center;
     justify-content: space-around;
     gap: 10px;
+        margin: 0px;
 }
 
 .quantidadeAdicional button {
@@ -198,15 +188,12 @@ h2 {
     background: #72008A;
     color: white;
 
-    font-size: 18px;
+    font-size: 12px;
 
     cursor: pointer;
 
     margin-bottom: 13px;
-}
 
-.quantidadeAdicional button:hover {
-    background: #430052;
 }
 
 .quantidade {
@@ -218,10 +205,11 @@ h2 {
 
 .quantidadeAdicional:hover {
 
-    transform: translateY(-4px);
+    transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.248);
     transition: 1s;
     border-radius: 10px;
+     background-color: white;
 
 }
 
@@ -233,9 +221,6 @@ h2 {
     font-size: 2rem;
 }
 
-.quantidadeAdicional button:hover {
-    background-color: white;
-}
 
 
 .quantidadeAdicional span {
